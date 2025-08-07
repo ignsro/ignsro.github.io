@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Menús del Navbar</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 12px;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tr:hover {
+            background-color: #e8f4f8;
+            transition: background-color 0.3s ease;
+        }
+        
+        .menu-name {
+            font-weight: 600;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .condition {
+            font-family: 'Courier New', monospace;
+            background: #f1f2f6;
+            padding: 6px;
+            border-radius: 4px;
+            border-left: 4px solid #3498db;
+            font-size: 12px;
+        }
+        
+        .permission {
+            background: #d5f4e6;
+            color: #27ae60;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 2px;
+            display: inline-block;
+        }
+        
+        .variable {
+            background: #ffeaa7;
+            color: #d63031;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 2px;
+            display: inline-block;
+        }
+        
+        .route {
+            color: #6c5ce7;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            word-break: break-all;
+        }
+        
+        .submenu {
+            background: #e17055;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            margin: 2px;
+            display: inline-block;
+        }
+        
+        .nested {
+            margin-left: 20px;
+            border-left: 3px solid #74b9ff;
+            padding-left: 10px;
+        }
+        
+        .icon {
+            color: #636e72;
+            margin-right: 8px;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .legend h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .legend-item {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Análisis de Menús del Navbar - Condiciones y Permisos</h1>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Menú Principal</th>
+                        <th style="width: 20%;">Submenu/Opción</th>
+                        <th style="width: 25%;">Condiciones</th>
+                        <th style="width: 20%;">Permisos Requeridos</th>
+                        <th style="width: 20%;">Ruta/Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Menú Empresa -->
+                    <tr>
+                        <td rowspan="7" class="menu-name">
+                            <i class="icon fa fa-cog"></i>
+                            EMPRESA
+                        </td>
+                        <td><strong>Menú Principal</strong></td>
+                        <td class="condition">
+                            <span class="permission">CONFIGURATION</span> AND 
+                            <span class="variable">!limitedByDebt</span><br>
+                            <small style="color: #7f8c8d;">(Solo admin + sin bloqueo por deuda)</small>
+                        </td>
+                        <td><span class="permission">CONFIGURATION</span></td>
+                        <td>Dropdown menu</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Perfil empresa</td>
+                        <td class="condition">Hereda condiciones del menú padre</td>
+                        <td><span class="permission">CONFIGURATION</span></td>
+                        <td class="route">commonBuyerGetProfileSupplier</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Categorías</td>
+                        <td class="condition">
+                            <span class="permission">SUPPLIER_NODE</span> AND 
+                            <span class="variable">!USER_TEAM_FEATURE_FLAG</span>
+                        </td>
+                        <td>
+                            <span class="permission">SUPPLIER_NODE</span>
+                            <span class="permission">CONFIGURATION</span>
+                        </td>
+                        <td class="route">userSupplierEditCategories</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Maestro de productos</td>
+                        <td class="condition">Hereda condiciones del menú padre</td>
+                        <td><span class="permission">CONFIGURATION</span></td>
+                        <td class="route">supplierProductMasterIndex</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Certificaciones</td>
+                        <td class="condition">
+                            <span class="permission">CONFIGURATION_USERS</span>
+                        </td>
+                        <td>
+                            <span class="permission">CONFIGURATION_USERS</span>
+                            <span class="permission">CONFIGURATION</span>
+                        </td>
+                        <td class="route">userSupplierConfigCertification</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Perfiles de usuario</td>
+                        <td class="condition">
+                            <span class="permission">CONFIGURATION_USERS</span>
+                        </td>
+                        <td>
+                            <span class="permission">CONFIGURATION_USERS</span>
+                            <span class="permission">CONFIGURATION</span>
+                        </td>
+                        <td class="route">userSupplierConfigProfiles</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Usuarios empresa</td>
+                        <td class="condition">
+                            <span class="permission">CONFIGURATION_USERS</span>
+                        </td>
+                        <td>
+                            <span class="permission">CONFIGURATION_USERS</span>
+                            <span class="permission">CONFIGURATION</span>
+                        </td>
+                        <td class="route">userSupplierConfigUser</td>
+                    </tr>
+
+                    <!-- Menú Facturación -->
+                    <tr>
+                        <td rowspan="4" class="menu-name">
+                            <i class="icon fa fa-file-text-o"></i>
+                            FACTURACIÓN
+                        </td>
+                        <td><strong>Menú Principal</strong></td>
+                        <td class="condition">
+                            <span class="permission">CONFIGURATION</span><br>
+                            <small style="color: #7f8c8d;">(Visible incluso con deudas - para pagos)</small>
+                        </td>
+                        <td><span class="permission">CONFIGURATION</span></td>
+                        <td>Dropdown menu</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Vouchers</td>
+                        <td class="condition">Hereda condiciones del menú padre</td>
+                        <td><span class="permission">CONFIGURATION</span></td>
+                        <td class="route">userSupplierBillingIndexAngular</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Comisión proveedores</td>
+                        <td class="condition">Hereda condiciones del menú padre</td>
+                        <td><span class="permission">CONFIGURATION</span></td>
+                        <td class="route">supplierCommissions (nueva ventana)</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Simulador de comisiones</td>
+                        <td class="condition">Hereda condiciones del menú padre</td>
+                        <td><span class="permission">CONFIGURATION</span></td>
+                        <td class="route">supplierCommissionsSimulator</td>
+                    </tr>
+
+                    <!-- Menú Contáctenos -->
+                    <tr>
+                        <td rowspan="3" class="menu-name">
+                            <i class="icon fa fa-question-circle-o"></i>
+                            CONTÁCTENOS
+                        </td>
+                        <td><strong>Menú Principal</strong></td>
+                        <td class="condition">
+                            <span class="variable">!limitedByDebt</span><br>
+                            <small style="color: #7f8c8d;">(Accesible para todos sin bloqueo por deuda)</small>
+                        </td>
+                        <td>Ninguno específico</td>
+                        <td>Dropdown menu</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Centro de ayuda</td>
+                        <td class="condition">Hereda condiciones del menú padre</td>
+                        <td>Ninguno específico</td>
+                        <td class="route">https://docs.wherex.com/ (externa)</td>
+                    </tr>
+                    <tr class="nested">
+                        <td>Contactar con soporte</td>
+                        <td class="condition">Hereda condiciones del menú padre</td>
+                        <td>Ninguno específico</td>
+                        <td class="route">userHelp</td>
+                    </tr>
+
+                    <!-- Menú Comentado/Deshabilitado -->
+                    <tr>
+                        <td class="menu-name" style="background: #ddd; color: #999;">
+                            INTEGRACIONES<br>
+                            <small>(DESHABILITADO)</small>
+                        </td>
+                        <td style="color: #999;">Menu integraciones</td>
+                        <td class="condition" style="background: #f8d7da; color: #721c24;">
+                            <code>{% if 1 == 2 %}</code><br>
+                            (Condición siempre falsa)
+                        </td>
+                        <td style="color: #999;">N/A</td>
+                        <td class="route" style="color: #999;">integration_supplier</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="legend">
+            <h3>📋 Leyenda y Explicación</h3>
+            
+            <div class="legend-item">
+                <div class="legend-color" style="background: #d5f4e6;"></div>
+                <span><strong>Permisos:</strong> Roles/permisos que debe tener el usuario</span>
+            </div>
+            
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ffeaa7;"></div>
+                <span><strong>Variables:</strong> Estados o flags que condicionan la visibilidad</span>
+            </div>
+            
+            <div class="legend-item">
+                <div class="legend-color" style="background: #e17055;"></div>
+                <span><strong>Submenús:</strong> Opciones dentro de cada menú principal</span>
+            </div>
+
+            <h4>🔑 Permisos Identificados:</h4>
+            <ul>
+                <li><code>CONFIGURATION</code>: <strong>Permiso de administrador</strong> (no configurable) - Solo usuarios admin tienen acceso</li>
+                <li><code>SUPPLIER_NODE</code>: Permiso específico para gestión de categorías de proveedor</li>
+                <li><code>CONFIGURATION_USERS</code>: Permiso para gestión de usuarios y configuraciones avanzadas</li>
+            </ul>
+
+            <h4>⚠️ Variables de Estado:</h4>
+            <ul>
+                <li><code>limitedByDebt</code>: <strong>Bloqueo por deuda</strong> - Si está en <code>true</code>, la empresa está bloqueada por problemas de deuda y se limita el acceso a funcionalidades críticas</li>
+                <li><code>USER_TEAM_FEATURE_FLAG</code>: Feature flag que afecta la visibilidad del menú de categorías</li>
+            </ul>
+
+            <h4>📝 Notas Importantes:</h4>
+            <ul>
+                <li><strong>Permiso CONFIGURATION:</strong> Es un permiso de nivel administrador <em>(no configurable)</em> - los usuarios normales NO pueden tener este permiso</li>
+                <li><strong>Bloqueo por deuda:</strong> Cuando <code>limitedByDebt = true</code>, se ocultan los menús de <strong>Empresa</strong> y <strong>Contáctenos</strong> para evitar configuraciones durante el bloqueo</li>
+                <li>El menú <strong>Facturación</strong> permanece visible incluso con deudas (probablemente para gestionar pagos)</li>
+                <li>Solo usuarios <strong>administradores</strong> pueden ver los menús de configuración empresarial</li>
+                <li>Existe un menú de <strong>Integraciones</strong> comentado/deshabilitado permanentemente</li>
+                <li>La lógica prioriza el control de acceso por deuda sobre permisos de usuario</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
